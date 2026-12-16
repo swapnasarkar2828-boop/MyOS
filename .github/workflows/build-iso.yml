@@ -30,7 +30,19 @@ jobs:
         run: |
           sudo chmod +x config/auto/config
           sudo chmod +x config/hooks/normal/0100-myos-branding.hook.chroot
-          sudo lb config
+          sudo lb config \
+            --mode debian \
+            --distribution trixie \
+            --architectures amd64 \
+            --binary-image iso-hybrid \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --apt-recommends true \
+            --mirror-bootstrap http://deb.debian.org/debian \
+            --mirror-chroot http://deb.debian.org/debian \
+            --mirror-binary http://deb.debian.org/debian \
+            --iso-application "MYOS" \
+            --iso-publisher "MYOS Project" \
+            --iso-volume "MYOS_1.0"
           sudo lb build
 
       - name: Enforce ISO size limit and create SHA-256 checksum
