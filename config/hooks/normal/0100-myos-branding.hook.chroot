@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+cat > /etc/os-release <<'EOF'
+NAME="MYOS"
+PRETTY_NAME="MYOS 1.0 (Retro-Futuristic)"
+ID=myos
+ID_LIKE=debian
+VERSION_ID="1.0"
+VERSION="1.0 (Retro-Futuristic)"
+HOME_URL="https://github.com/swapnasarkar2828-boop/MyOS"
+SUPPORT_URL="https://github.com/swapnasarkar2828-boop/MyOS/issues"
+BUG_REPORT_URL="https://github.com/swapnasarkar2828-boop/MyOS/issues"
+EOF
+
+printf '%s\n' 'MYOS' > /etc/hostname
+printf '%s\n' 'MYOS — Retro-Futuristic Linux' > /etc/issue
+
+systemctl enable NetworkManager.service
+systemctl enable sddm.service
+
+exit 0
