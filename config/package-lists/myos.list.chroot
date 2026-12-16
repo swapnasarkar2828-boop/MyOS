@@ -1,0 +1,40 @@
+# Live system
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+network-manager
+plasma-nm
+
+# KDE Plasma desktop
+plasma-desktop
+plasma-workspace-wayland
+sddm
+dolphin
+konsole
+kate
+ark
+systemsettings
+kde-cli-tools
+
+# Installer framework (distribution-specific configuration and testing still required)
+calamares
+
+# Browser, development tools and utilities
+firefox-esr
+git
+curl
+wget
+python3
+python3-pip
+build-essential
+btop
+fastfetch
+cmatrix
+
+# Firmware and fonts
+firmware-linux
+firmware-linux-nonfree
+fonts-noto
+fonts-noto-color-emoji
