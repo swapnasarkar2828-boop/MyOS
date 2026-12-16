@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive
+        run: |
+          curl -fL --retry 3 https://github.com/swapnasarkar2828-boop/MyOS/archive/refs/heads/main.tar.gz -o source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
 
       - name: Install live-build toolchain
         run: |
