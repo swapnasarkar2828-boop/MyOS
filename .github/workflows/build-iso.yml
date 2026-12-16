@@ -1,0 +1,60 @@
+name: Build MYOS ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Debian 13 KDE live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install live-build toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            live-build debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+
+      - name: Configure and build MYOS
+        run: |
+          sudo chmod +x config/auto/config
+          sudo chmod +x config/hooks/normal/0100-myos-branding.hook.chroot
+          sudo lb config
+          sudo lb build
+
+      - name: Enforce ISO size limit and create SHA-256 checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          iso="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$iso" || { echo "No ISO was produced." >&2; exit 1; }
+          bytes="$(stat -c '%s' "$iso")"
+          limit=6890000000
+          echo "Built ISO: $iso"
+          echo "Size: $bytes bytes"
+          if (( bytes > limit )); then
+            echo "ISO exceeds the 6.89 GB size limit." >&2
+            exit 1
+          fi
+          mv "$iso" MYOS-1.0-amd64.iso
+          sha256sum MYOS-1.0-amd64.iso | tee MYOS-1.0-amd64.iso.sha256
+
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: MYOS-1.0-amd64-ISO
+          path: |
+            MYOS-1.0-amd64.iso
+            MYOS-1.0-amd64.iso.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
