@@ -1,0 +1,8 @@
+# Debian live-build output
+.chroot/
+.build/
+.binary/
+.cache/
+*.iso
+*.iso.sha256
+*.log
